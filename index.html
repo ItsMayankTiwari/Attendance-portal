@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090d14">
   <title>Attendance Portal — IIT Jodhpur</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3"></script>
   <script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@14.0.0/dist/bundle/index.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
@@ -19,74 +19,34 @@
       <div class="spinner" style="width:32px; height:32px; border-width:3px;"></div>
     </div>
 
-    <!-- ============ UNIFIED COVER & SIGN IN ============ -->
-    <div class="screen screen-cover" id="screen-auth">
-      <div class="cover-grid">
-        <div class="cover-info">
-          <div class="cover-brand-row">
-            <span class="brand-mark">IITJ</span>
-            <span class="mono text-dim" style="font-size: 0.78rem; letter-spacing: 0.04em;">
-              DESIGN CREDIT PROJECT · v1.0
-            </span>
-          </div>
-
-          <h1 class="cover-title">Proxy-Resistant Classroom Attendance</h1>
-          <p class="cover-lead">
-            Zero-hardware academic attendance built with 4-second stateless QR cryptography and device-bound biometric passkeys—without storing a single student fingerprint.
-          </p>
-
-          <div class="cover-specs">
-            <div class="cover-spec-row">
-              <span class="mono cover-spec-tag">4s HMAC-SHA256</span>
-              <span class="cover-spec-text">Stateless rotating QR buckets (+2.5s grace) stop WhatsApp photo relays with zero DB writes per rotation.</span>
-            </div>
-            <div class="cover-spec-row">
-              <span class="mono cover-spec-tag">W3C WebAuthn</span>
-              <span class="cover-spec-text">Hardware-bound platform keys (Secure Enclave / Android Keystore) lock each roll number to one phone.</span>
-            </div>
-            <div class="cover-spec-row">
-              <span class="mono cover-spec-tag">Serverless API</span>
-              <span class="cover-spec-text">21 REST endpoints consolidated into 1 Vercel router over a 6-table PostgreSQL schema on Supabase.</span>
-            </div>
-          </div>
-
-          <div class="cover-links">
-            <a
-              class="btn btn-ghost btn-sm"
-              href="https://github.com/MayankMT1024/Attendance-portal"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Architecture &amp; Source on GitHub ↗
-            </a>
-            <span class="mono text-dim" style="font-size: 0.74rem;">
-              Mayank Tiwari · Shubham Bhatia
-            </span>
-          </div>
+    <!-- ============ SIGN IN ============ -->
+    <div class="screen screen-portal-login" id="screen-auth">
+      <div class="portal-login-card">
+        <div class="portal-login-header">
+          <div class="portal-emblem">IITJ</div>
+          <div class="portal-institute">Indian Institute of Technology Jodhpur</div>
+          <h1 class="portal-title">Attendance Portal</h1>
         </div>
 
-        <div class="auth-card">
-          <div>
-            <span class="eyebrow-tag">Institute Sign In</span>
-            <h2 class="eyebrow-free-title" style="font-size: 1.45rem;">Access Portal</h2>
-            <p class="subtitle" id="role-subtitle">
-              Sign in with your <code>@iitj.ac.in</code> account to mark classroom attendance and track your 75% threshold.
-            </p>
-          </div>
+        <div class="role-switch" role="tablist" aria-label="Select portal">
+          <button type="button" class="role-btn is-active" data-role="student">Student</button>
+          <button type="button" class="role-btn" data-role="teacher">Faculty &amp; TA</button>
+        </div>
 
-          <div class="role-switch" role="tablist" aria-label="Portal Role">
-            <button type="button" class="role-btn is-active" data-role="student">Student</button>
-            <button type="button" class="role-btn" data-role="teacher">Faculty / TA</button>
-          </div>
+        <button class="btn-google-official" id="btn-google-login" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Sign in with Institute Google</span>
+        </button>
 
-          <button class="btn btn-primary" id="btn-google-login" style="width: 100%;">
-            Continue with Institute Google
-          </button>
-          <p class="text-dim" id="auth-status" style="font-size: 0.82rem; min-height: 1.1em;"></p>
+        <p class="portal-status" id="auth-status"></p>
 
-          <div class="auth-footnote mono">
-            Restricted to verified @iitj.ac.in accounts
-          </div>
+        <div class="portal-footnote">
+          Authorized <code>@iitj.ac.in</code> accounts only
         </div>
       </div>
     </div>
@@ -379,6 +339,6 @@
   </div>
 
   <script src="shared.js?v=12"></script>
-  <script src="attendance.js?v=12"></script>
+  <script src="attendance.js?v=13"></script>
 </body>
 </html>

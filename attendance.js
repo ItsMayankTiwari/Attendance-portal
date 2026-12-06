@@ -57,12 +57,6 @@ document.querySelectorAll('.role-btn').forEach(btn => {
     document.querySelectorAll('.role-btn').forEach(b =>
       b.classList.toggle('is-active', b.dataset.role === selectedPortalRole)
     );
-    const sub = document.getElementById('role-subtitle');
-    if (sub) {
-      sub.innerHTML = selectedPortalRole === 'teacher'
-        ? 'Sign in with your authorised <code>@iitj.ac.in</code> account to run live QR sessions and manage rosters.'
-        : 'Sign in with your <code>@iitj.ac.in</code> account to mark classroom attendance and track your 75% threshold.';
-    }
   };
 });
 
