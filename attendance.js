@@ -49,6 +49,23 @@ function isBelowThreshold(attended, total) {
 
 // ---------------------------------------------------------------- bootstrap
 
+let selectedPortalRole = 'student';
+
+document.querySelectorAll('.role-btn').forEach(btn => {
+  btn.onclick = () => {
+    selectedPortalRole = btn.dataset.role;
+    document.querySelectorAll('.role-btn').forEach(b =>
+      b.classList.toggle('is-active', b.dataset.role === selectedPortalRole)
+    );
+    const sub = document.getElementById('role-subtitle');
+    if (sub) {
+      sub.innerHTML = selectedPortalRole === 'teacher'
+        ? 'Sign in with your authorised <code>@iitj.ac.in</code> account to run live QR sessions and manage rosters.'
+        : 'Sign in with your <code>@iitj.ac.in</code> account to mark classroom attendance and track your 75% threshold.';
+    }
+  };
+});
+
 async function init() {
   const { data: { session: s } } = await supabaseClient.auth.getSession();
   session = s;
@@ -60,6 +77,11 @@ async function init() {
   });
 
   if (session) {
+    if (sessionStorage.getItem('portal_role') === 'teacher') {
+      sessionStorage.removeItem('portal_role');
+      window.location.replace('/teacher.html');
+      return;
+    }
     await bootDashboard();
   } else {
     show('screen-auth');
@@ -67,7 +89,8 @@ async function init() {
 }
 
 document.getElementById('btn-google-login').onclick = async () => {
-  const { error } = await googleSignIn();
+  sessionStorage.setItem('portal_role', selectedPortalRole);
+  const { error } = await googleSignIn(window.location.origin + '/');
   if (error) document.getElementById('auth-status').textContent = error.message;
 };
 

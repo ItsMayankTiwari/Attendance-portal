@@ -1,6 +1,12 @@
 {
     "buildCommand": "echo 'Static site, no build needed'",
     "outputDirectory": ".",
+    "crons": [
+      {
+        "path": "/api/health",
+        "schedule": "0 9 */3 * *"
+      }
+    ],
     "headers": [
         {
             "source": "/(.*)",

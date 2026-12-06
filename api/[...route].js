@@ -19,6 +19,7 @@ import removeEnrollment from '../lib/remove-enrollment.js';
 import fixRollNumber from '../lib/fix-roll-number.js';
 import courseLocations from '../lib/course-locations.js';
 import teacherResetDevice from '../lib/teacher-reset-device.js';
+import { supabase } from '../lib/auth-guard.js';
 
 const routes = {
   'teacher-courses': teacherCourses,
@@ -41,7 +42,12 @@ const routes = {
   'remove-enrollment': removeEnrollment,
   'fix-roll-number': fixRollNumber,
   'course-locations': courseLocations,
-  'teacher-reset-device': teacherResetDevice
+  'teacher-reset-device': teacherResetDevice,
+  'health': async (_req, res) => {
+    const { error } = await supabase.from('courses').select('id').limit(1);
+    if (error) return res.status(500).json({ ok: false, error: error.message });
+    return res.status(200).json({ ok: true, ts: new Date().toISOString() });
+  }
 };
 
 export default async function handler(req, res) {

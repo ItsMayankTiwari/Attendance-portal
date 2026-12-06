@@ -33,14 +33,13 @@ async function init() {
   supabaseClient.auth.onAuthStateChange((_event, newSession) => {
     const had = !!session;
     session = newSession;
-    if (had && !newSession) location.reload();
+    if (had && !newSession) window.location.replace('/');
   });
 
   if (session) {
     await bootConsole();
   } else {
-    document.getElementById('screen-loading').classList.remove('is-active');
-    document.getElementById('screen-auth').classList.add('is-active');
+    window.location.replace('/');
   }
 }
 
